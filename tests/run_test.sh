@@ -84,6 +84,10 @@ grep TAGCACTCATCGTTTACAGCGTGGACTACCAGGGTATCTAATCCTGTTTGCTCCCCACGCTTTCGAGCCTCAGCG
 rm with_rRNA.txt
 #
 python ../phandango_mapper-runner.py significant_kmers.txt Spn23F.fa phandango.test.out > /dev/null 2> /dev/null || die 'Phandango mapper'
+python ../phandango_mapper-runner.py significant_kmers.txt Spn23F.fa phandango.test.out.threads --threads 2 > /dev/null 2> /dev/null || die 'Phandango mapper with threads'
+# a broken bwa command line makes the mapper fail silently (header only)
+test $(wc -l < phandango.test.out.threads) -gt 1 || die 'Phandango mapper with threads did not map any k-mers'
+cmp phandango.test.out phandango.test.out.threads || die 'Phandango mapper results depend on number of threads'
 python ../enet_predict-runner.py --vcf variants.vcf.gz enet_vcf_model.pkl subset.samples_list > /dev/null 2> /dev/null || die "Enet predict"
 
 # test the scripts folder
