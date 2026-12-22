@@ -34,7 +34,7 @@ def bwa_index(fasta_file):
 # Runs bwa, iterates over results and parses them
 def bwa_iter(reference, fasta, algorithm, threads:int = 1 ):
     if algorithm == "mem":
-        command = f"bwa mem -v 1 -k 8 -t {threads}'" + reference + "' '" + fasta + "'"
+        command = f"bwa mem -v 1 -k 8 -t {threads} '" + reference + "' '" + fasta + "'"
     elif algorithm == "fastmap":
         command = "bwa fastmap -w %d -l 9 '" % (MAX_FASTMAP_HITS) + reference + "' '" + fasta + "'"
     else:
